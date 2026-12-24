@@ -1,0 +1,3 @@
+﻿SELECT TOP 10 *
+FROM OrderItems
+ORDER BY Id DESC;

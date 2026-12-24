@@ -1,0 +1,469 @@
+/* CounterBillingPage.css — Editorial Hospitality (No Spinner Arrows, Locked Contrast) */
+
+.counter-page {
+    --bg: #f6f2ed;
+    --surface: #ffffff;
+    --surface-tint: #fbf8f4;
+    --surface-subtle: #f1ece4;
+    --ink: #1b1715;
+    --muted: #524a44;
+    --subtle: #786e66;
+    --border: #e3dbd0;
+    --border-strong: #cec2b2;
+    --espresso: #2a1f1b;
+    --accent: #b85d3b;
+    --accent-hover: #9e4d30;
+    --accent-soft: #fdf2ec;
+    --accent-border: #e8b8a4;
+    --gold: #9a6b26;
+    --gold-soft: #fbf5e8;
+    --gold-border: #e5cfa3;
+    --ok-bg: #e9f5ee;
+    --ok-text: #166534;
+    --ok-border: #9fd4b4;
+    --err-bg: #fbeaea;
+    --err-text: #9f1239;
+    --err-border: #f3b4b4;
+    --shadow-sm: 0 1px 2px rgba(27, 23, 21, 0.05);
+    --shadow-md: 0 10px 26px -12px rgba(27, 23, 21, 0.14);
+
+    max-width: 1320px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 28px clamp(14px, 3vw, 34px) 48px;
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background:
+        radial-gradient(circle at 0% 0%, rgba(184, 93, 59, 0.09), transparent 42%),
+        radial-gradient(circle at 100% 0%, rgba(154, 107, 38, 0.08), transparent 38%),
+        var(--bg);
+}
+
+.counter-page *,
+.counter-page *::before,
+.counter-page *::after {
+    box-sizing: border-box;
+}
+
+/* Strip native number spinners in case any number input is used */
+.counter-page input[type='number']::-webkit-inner-spin-button,
+.counter-page input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.counter-page input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+/* Header */
+.counter-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 26px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #241b18 0%, #372822 100%);
+    color: #faf6f0;
+    border: 1px solid #47362f;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 20px;
+}
+
+.counter-header .eyebrow {
+    margin: 0 0 4px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #e5cfa3;
+}
+
+.counter-header h1 {
+    margin: 0;
+    font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+
+.counter-header p {
+    margin: 4px 0 0;
+    font-size: 0.875rem;
+    color: #d8cdc2;
+}
+
+.counter-refresh-btn,
+.counter-refresh-btn:hover {
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Messages */
+.counter-page .message {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+
+.counter-page .error-msg {
+    background: var(--err-bg);
+    color: var(--err-text);
+    border-color: var(--err-border);
+}
+
+.counter-page .success-msg {
+    background: var(--ok-bg);
+    color: var(--ok-text);
+    border-color: var(--ok-border);
+}
+
+.counter-loading {
+    padding: 36px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--muted);
+}
+
+/* Layout */
+.billing-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 22px;
+    align-items: start;
+}
+
+.billing-menu,
+.billing-cart,
+.created-receipt {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+}
+
+.billing-cart {
+    position: sticky;
+    top: 22px;
+    border-top: 3px solid var(--espresso);
+}
+
+.billing-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.billing-section-head h2 {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.billing-section-head span {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-border);
+    color: var(--gold);
+}
+
+.billing-empty {
+    margin: 12px 0;
+    color: var(--subtle);
+    font-size: 0.875rem;
+}
+
+/* Menu Grid */
+.billing-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 14px;
+}
+
+.billing-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-tint);
+}
+
+.billing-item.is-selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.billing-item-info h3 {
+    margin: 0 0 3px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.billing-item-info p {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Stepper */
+.qty-stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--surface);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.qty-stepper button,
+.qty-stepper button:hover:not(:disabled) {
+    width: 30px;
+    height: 34px;
+    border: none;
+    background: var(--surface-subtle);
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.qty-stepper button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.qty-stepper input {
+    width: 38px;
+    height: 34px;
+    border: none;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    text-align: center;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.qty-stepper input:focus {
+    outline: none;
+    background: #fffdf9;
+}
+
+/* Cart */
+.billing-cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.billing-cart-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border);
+}
+
+.billing-cart-row strong {
+    font-size: 0.9rem;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.billing-cart-row p {
+    margin: 2px 0 0;
+    font-size: 0.8rem;
+    color: var(--subtle);
+}
+
+.billing-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 16px 0;
+}
+
+.billing-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+.billing-total strong {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.billing-label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--ink);
+}
+
+.billing-cart select {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-tint);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+}
+
+.create-bill-button,
+.create-bill-button:hover:not(:disabled) {
+    width: 100%;
+    padding: 11px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.create-bill-button:hover:not(:disabled) {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+.create-bill-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Receipt Card */
+.created-receipt {
+    margin-top: 24px;
+    border-top: 3px solid var(--ok-text);
+}
+
+.receipt-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.receipt-head h2 {
+    margin: 0;
+    font-size: 1.12rem;
+}
+
+.receipt-badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--ok-bg);
+    border: 1px solid var(--ok-border);
+    color: var(--ok-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.receipt-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 6px 16px;
+    margin-bottom: 16px;
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+.receipt-meta p {
+    margin: 0;
+}
+
+.receipt-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.receipt-actions button {
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--surface-tint);
+    color: var(--ink);
+}
+
+.receipt-actions .btn-print,
+.receipt-actions .btn-print:hover {
+    background: var(--espresso);
+    border-color: var(--espresso);
+    color: #ffffff;
+}
+
+.receipt-actions .btn-paid,
+.receipt-actions .btn-paid:hover {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok-text);
+}
+
+.receipt-actions .btn-unpaid,
+.receipt-actions .btn-unpaid:hover {
+    background: var(--gold-soft);
+    border-color: var(--gold-border);
+    color: var(--gold);
+}
+
+@media (max-width: 960px) {
+    .billing-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .billing-cart {
+        position: static;
+    }
+}
